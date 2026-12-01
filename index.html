@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>majed-whatsapp</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#efeae2;height:100vh;display:flex}
+.sidebar{width:350px;background:#fff;border-left:1px solid #ddd;display:flex;flex-direction:column}
+.header{background:#f0f2f5;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.header b{font-size:18px}
+.header span{background:#25D366;color:#fff;padding:6px 12px;border-radius:20px;font-size:13px}
+.search{padding:8px;background:#fff}
+.search input{width:100%;padding:10px;border:none;background:#f0f2f5;border-radius:8px;outline:none}
+.chat-list{flex:1;overflow:auto}
+.chat{display:flex;gap:10px;padding:12px;border-bottom:1px solid #f0f0f0;cursor:pointer}
+.chat:hover{background:#f5f6f6}
+.avatar{width:48px;height:48px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;flex-shrink:0}
+.chat-info{flex:1}
+.chat-info div{display:flex;justify-content:space-between}
+.chat-info p{color:#667781;font-size:14px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.main{flex:1;display:flex;flex-direction:column;background:#efeae2}
+.chat-header{background:#f0f2f5;padding:12px;display:flex;gap:10px;align-items:center}
+.messages{flex:1;padding:20px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.msg{max-width:60%;padding:9px 12px;border-radius:8px;font-size:15px;line-height:1.5}
+.me{background:#d9fdd3;align-self:flex-start}
+.other{background:#fff;align-self:flex-end}
+.input-box{background:#f0f2f5;padding:10px;display:flex;gap:10px}
+.input-box input{flex:1;padding:12px;border:none;border-radius:20px;outline:none}
+.input-box button{background:#25D366;color:#fff;border:none;padding:10px 20px;border-radius:20px;cursor:pointer;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<div class="header"><b>majed-whatsapp</b><span>جديد</span></div>
+<div class="search"><input placeholder="بحث أو بدء محادثة جديدة"></div>
+<div class="chat-list" id="list"></div>
+</div>
+<div class="main">
+<div class="chat-header"><div class="avatar" id="currentAvatar">م</div><div><b id="currentName">ماجد</b><div style="font-size:12px;color:#667781">متصل الآن</div></div></div>
+<div class="messages" id="messages"></div>
+<div class="input-box"><input id="input" placeholder="اكتب رسالة"><button onclick="send()">إرسال</button></div>
+</div>
+<script>
+const users=[
+{name:"ماجد",msg:"هلا، كيفك؟",avatar:"م"},
+{name:"أحمد",msg:"تمام، وينك؟",avatar:"أ"},
+{name:"سارة",msg:"أرسلت لك الصور",avatar:"س"},
+{name:"علي",msg:"بكرة بنتقابل",avatar:"ع"},
+{name:"نورة",msg:"تمام",avatar:"ن"},
+];
+let current=users[0];
+const list=document.getElementById('list');
+users.forEach(u=>{
+let d=document.createElement('div');d.className='chat';
+d.innerHTML=`<div class="avatar">${u.avatar}</div><div class="chat-info"><div><b>${u.name}</b><span style="font-size:12px;color:#667781">10:30</span></div><p>${u.msg}</p></div>`;
+d.onclick=()=>{current=u;document.getElementById('currentName').innerText=u.name;document.getElementById('currentAvatar').innerText=u.avatar;render()};
+list.appendChild(d);
+});
+function render(){
+let box=document.getElementById('messages');
+box.innerHTML=`<div class="msg other">هلا ${current.name}</div><div class="msg me">هلا فيك، كيف الحال؟</div><div class="msg other">${current.msg}</div>`;
+}
+function send(){
+let inp=document.getElementById('input');
+if(!inp.value) return;
+let box=document.getElementById('messages');
+let d=document.createElement('div');d.className='msg me';d.innerText=inp.value;
+box.appendChild(d);inp.value='';box.scrollTop=box.scrollHeight;
+}
+render();
+document.getElementById('input').addEventListener('keydown',e=>{if(e.key==='Enter') send()});
+</script>
+</body>
+</html>
